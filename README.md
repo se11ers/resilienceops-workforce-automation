@@ -1,32 +1,107 @@
 # ResilienceOps
 
-**Workforce Exposure Intelligence & Incident Reporting**  
-An original, independently developed Python portfolio project using **100% synthetic data**.
+### Workforce Exposure Intelligence & Incident Reporting
 
->**Portfolio demonstration only:** Geographic matching indicates *potential* workforce exposure, not confirmed impact. No notifications are sent.
+**Python · Streamlit · pandas · openpyxl · GitHub Actions**
 
-## Highlights
-- Streamlit dashboard with four KPI cards and cascading state, city and department filters.
-- Two fictional CSV input schemas normalized into one consistent format.
-- Department/state visualizations, top-location summaries and data-quality warnings.
-- Professional six-sheet Excel incident assessment and human-review notification draft.
-- Deterministic sample: **1,000 fictional employees, 10 states, 20 cities, six departments and 50 manager IDs**.
-- Automated Python tests and GitHub Actions CI configuration.
+ResilienceOps is an independently developed, browser-based Python application for analyzing **potential workforce exposure** during fictional disruption scenarios. It standardizes workforce data, provides interactive geographic and departmental analysis, and generates professionally formatted Excel assessments and communication drafts for human review.
 
-## Live Demo
-https://resilienceops-workforce-automation-ync4nvd9brkymbgogibha7.streamlit.app/
+**[Launch the live application](YOUR_STREAMLIT_APP_URL)** · **[View the source code](YOUR_GITHUB_REPOSITORY_URL)**
 
-## Demo Scenario
-1. Load the bundled fictional dataset.
-2. Select **AZ** then **Phoenix**.
-3. Observe **50 potentially exposed records**, **31 unique manager IDs** and **3 full-dataset data-quality warnings**.
-4. Open **Incident assessment** and download the Excel report.
-5. Review the fictional notification draft. The app cannot send messages.
+> **Portfolio demonstration:** All bundled employee records are synthetic. Geographic matching indicates *potential exposure*, not confirmed employee impact. The application does not send notifications or connect to corporate systems.
 
-A pre-generated Excel report is at `sample_data/fictional_phoenix_assessment.xlsx`.
+## Application preview
 
-## Run Locally
-Python 3.10+ recommended, on a personal or otherwise authorized device:
+The deployed application provides a geographic exposure dashboard and an incident assessment workflow.
+
+<!-- After adding screenshots to the repository, uncomment and update these lines:
+![ResilienceOps workforce exposure dashboard](assets/dashboard-overview.png)
+![ResilienceOps incident assessment interface](assets/incident-assessment.png)
+![Excel executive summary](assets/excel-executive-summary.png)
+-->
+
+**Screenshots:** Add your three verified screenshots to an `assets/` folder, then enable the image links above. Use screenshots containing fictional data only.
+
+## Key features
+
+| Capability | Implementation |
+|---|---|
+| Workforce data ingestion | Upload CSV files or use a bundled fictional dataset |
+| Schema normalization | Support two differently labeled workforce report formats |
+| Geographic analysis | Cascade filters by state, city, and department |
+| Interactive dashboard | Workforce metrics, distribution charts, and location summaries |
+| Data quality | Flag missing values and duplicate employee IDs |
+| Excel reporting | Generate a formatted, six-worksheet incident assessment workbook |
+| Communication preparation | Create a downloadable draft requiring human review |
+| Automated quality checks | Run regression and security tests through GitHub Actions |
+
+## Live demonstration scenario
+
+The included deterministic dataset contains **1,000 fictional employees**, spanning **10 states, 20 cities, six departments, and 50 manager IDs**.
+
+To reproduce the featured scenario:
+
+1. Launch the app using the link above.
+2. Select **AZ** for State and **Phoenix** for City.
+3. Leave Department set to **All departments**.
+4. Review the dashboard and select **Incident assessment**.
+5. Download the Excel workbook and review the executive summary.
+
+| Metric | Expected result |
+|---|---:|
+| Workforce records reviewed | 1,000 |
+| Potentially exposed records | 50 |
+| Unique manager IDs in selection | 31 |
+| Full-dataset data-quality warnings | 3 |
+
+These values have been verified in the deployed dashboard and downloaded Excel assessment. The counts are derived from fictional location records, not a real incident.
+
+## Excel assessment package
+
+Each downloadable `.xlsx` assessment contains:
+
+1. **Executive Summary:** Incident details, four highlighted KPIs, department snapshot, and interpretation notes.
+2. **Departments:** Potential exposure counts by department.
+3. **Managers:** Potential exposure counts by manager ID.
+4. **Locations:** State and city breakdown.
+5. **Filtered Workforce:** Records matching the selected analysis scope.
+6. **Data Quality:** Validation warnings for the uploaded dataset.
+
+The notification draft is a separate downloadable text file. **No messages are sent.**
+
+## Technology stack
+
+- **Python:** Data-processing and reporting logic.
+- **Streamlit:** Interactive browser interface and downloads.
+- **pandas:** Dashboard tables and visualizations.
+- **openpyxl:** Excel workbook creation and formatting.
+- **unittest:** Automated regression and security tests.
+- **GitHub Actions:** CI checks on Python 3.10 and 3.12.
+- **Streamlit Community Cloud:** Public application hosting.
+
+## Architecture
+
+The application separates the interface from its processing and reporting modules:
+
+```text
+app.py                         Streamlit user interface
+src/processing.py              CSV normalization, validation, filtering, export
+src/reports.py                 Excel assessment and notification draft generation
+src/generate_data.py           Reproducible synthetic data generator
+tests/                         Automated regression and security tests
+sample_data/                   Fictional CSV datasets and example Excel workbook
+.github/workflows/tests.yml    GitHub Actions CI configuration
+.streamlit/config.toml         Streamlit theme and server configuration
+DEPLOYMENT.md                  Deployment and browser-review checklist
+SECURITY.md                    Data protection and limitations
+CHANGELOG.md                   Development history
+```
+
+> **Repository layout:** If these files are inside a `resilienceops/` directory in GitHub, run the commands below from that directory. Keep the existing repository layout unless intentionally restructuring it.
+
+## Run locally
+
+Python 3.10+ is recommended. From the folder containing `app.py`:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -34,48 +109,40 @@ python -m unittest discover -s tests -v
 python -m streamlit run app.py
 ```
 
-## Architecture
-```text
-app.py                         Streamlit dashboard
-src/processing.py              CSV normalization, validation, analysis and export
-src/reports.py                 Excel assessment and notification draft
-src/generate_data.py           Reproducible synthetic data generator
-tests/                         Automated regression and security tests
-sample_data/                   Two fictional CSV schemas and Excel example
-.github/workflows/tests.yml    GitHub Actions test workflow
-.streamlit/config.toml         Theme and upload configuration
-DEPLOYMENT.md                  Publication and browser QA checklist
-SECURITY.md                    Data protection and limitations
-CHANGELOG.md                   Version history
-```
+You can also deploy the project using Streamlit Community Cloud. See `DEPLOYMENT.md` for publication and browser-testing guidance.
 
-## Engineering Decisions
-- **Separation of concerns:** processing and report generation are testable independently of Streamlit.
-- **Repeatable tests:** seeded fictional data produces predictable regression results.
-- **Schema normalization:** different input headers map to a stable internal schema.
-- **Defensive export:** formula-like values are escaped before CSV and Excel output.
-- **Human-in-the-loop:** communications are drafts only; no delivery integrations.
+## Testing and validation
 
-## Limitations
-- No login, audit trail, persistent storage, incident verification or production security controls.
-- Only CSV input is supported; Excel is an output format.
-- Do not upload confidential information to hosted deployments.
-- CI configuration is provided but has **not** yet executed on GitHub.
-- Streamlit scripted interaction tests have passed; public browser visual testing and deployment are pending.
+- **20 automated tests** passed during development.
+- **GitHub Actions:** Both Python 3.10 and Python 3.12 jobs passed in the published repository.
+- **Live application:** Geographic filtering, metrics, charts, and incident assessment were reviewed in the deployed browser interface.
+- **Excel export:** A workbook generated by the deployed app was downloaded, opened in Microsoft Excel, and checked against the dashboard's workforce metrics.
+- **Defensive exports:** Tests cover common spreadsheet formula-injection patterns.
 
-## Publication
-Follow [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub and Streamlit Community Cloud instructions, including a pre-publication privacy review.
+Automated tests and successful demonstrations do **not** establish production security or suitability for real emergency response.
+
+## Engineering decisions
+
+- **Modular design:** Data processing and workbook generation can be tested independently of Streamlit.
+- **Reproducible test data:** Deterministic synthetic fixtures support predictable regression tests.
+- **Schema flexibility:** Normalization maps alternate column headers to a canonical data model.
+- **Human oversight:** The app generates drafts rather than sending notifications.
+- **Defensive output handling:** Formula-like text is escaped during CSV and Excel export.
+
+## Privacy, security, and limitations
+
+- All bundled records are fictional, including employee IDs and `example.org` email addresses.
+- **Do not upload confidential, proprietary, or real employee information to the public demo.**
+- The app does not authenticate users, persist workforce data in an application database, verify incidents, or provide a production audit trail.
+- A hosting provider may retain logs or other operational information even when the application itself does not implement persistent storage.
+- Location-based matches should not be interpreted as confirmation of employee safety or actual disruption impact.
+
+See [SECURITY.md](SECURITY.md) for additional details.
+
+## Project status
+
+**v1.0 — Portfolio release:** Public GitHub repository and deployed Streamlit demonstration, with automated CI and validated synthetic incident-reporting workflow.
 
 ## License
+
 MIT. See [LICENSE](LICENSE).
-
-## Resilience Ops Dashboard Overview
-<img width="1691" height="782" alt="image" src="https://github.com/user-attachments/assets/9d3b6204-0f9d-496a-a690-6bedff911ce3" />
-
-## Incident Assessment Interface
-<img width="1697" height="845" alt="image" src="https://github.com/user-attachments/assets/701528c6-0573-4a45-b53f-16ffdf1a5294" />
-
-## Excel Executive Summary
-<img width="952" height="762" alt="image" src="https://github.com/user-attachments/assets/b34441da-b2d6-48f3-9df0-85c12e44b5ee" />
-
-
