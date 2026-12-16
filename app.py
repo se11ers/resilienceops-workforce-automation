@@ -1,4 +1,4 @@
-"""ResilienceOps v0.4 | Portfolio dashboard."""
+"""ResilienceOps v1.0 | Portfolio dashboard."""
 import csv
 from io import StringIO
 from pathlib import Path
@@ -132,4 +132,4 @@ with t4:
                        file_name='resilienceops_notification_draft.txt',mime='text/plain')
     st.warning('No messages are sent. Human review and authorization are required.')
 st.divider()
-st.caption('ResilienceOps v0.4 | Independent Python portfolio project | Fictional demonstration data only')
+st.caption('ResilienceOps v1.0 | Independent Python portfolio project | Fictional demonstration data only')
