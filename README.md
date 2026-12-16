@@ -3,7 +3,7 @@
 **Workforce Exposure Intelligence & Incident Reporting**  
 An original, independently developed Python portfolio project using **100% synthetic data**.
 
-> **Portfolio demonstration only:** Geographic matching indicates *potential* workforce exposure, not confirmed impact. No notifications are sent.
+>**Portfolio demonstration only:** Geographic matching indicates *potential* workforce exposure, not confirmed impact. No notifications are sent.
 
 ## Highlights
 - Streamlit dashboard with four KPI cards and cascading state, city and department filters.
@@ -13,7 +13,10 @@ An original, independently developed Python portfolio project using **100% synth
 - Deterministic sample: **1,000 fictional employees, 10 states, 20 cities, six departments and 50 manager IDs**.
 - Automated Python tests and GitHub Actions CI configuration.
 
-## Demo scenario
+## Live Demo
+https://resilienceops-workforce-automation-ync4nvd9brkymbgogibha7.streamlit.app/
+
+## Demo Scenario
 1. Load the bundled fictional dataset.
 2. Select **AZ** then **Phoenix**.
 3. Observe **50 potentially exposed records**, **31 unique manager IDs** and **3 full-dataset data-quality warnings**.
@@ -22,7 +25,7 @@ An original, independently developed Python portfolio project using **100% synth
 
 A pre-generated Excel report is at `sample_data/fictional_phoenix_assessment.xlsx`.
 
-## Run locally
+## Run Locally
 Python 3.10+ recommended, on a personal or otherwise authorized device:
 
 ```bash
@@ -46,7 +49,7 @@ SECURITY.md                    Data protection and limitations
 CHANGELOG.md                   Version history
 ```
 
-## Engineering decisions
+## Engineering Decisions
 - **Separation of concerns:** processing and report generation are testable independently of Streamlit.
 - **Repeatable tests:** seeded fictional data produces predictable regression results.
 - **Schema normalization:** different input headers map to a stable internal schema.
@@ -65,3 +68,14 @@ Follow [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub and Streamlit Community Cloud i
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+## Resilience Ops Dashboard Overview
+<img width="1691" height="782" alt="image" src="https://github.com/user-attachments/assets/9d3b6204-0f9d-496a-a690-6bedff911ce3" />
+
+## Incident Assessment Interface
+<img width="1697" height="845" alt="image" src="https://github.com/user-attachments/assets/701528c6-0573-4a45-b53f-16ffdf1a5294" />
+
+## Excel Executive Summary
+<img width="952" height="762" alt="image" src="https://github.com/user-attachments/assets/b34441da-b2d6-48f3-9df0-85c12e44b5ee" />
+
+
