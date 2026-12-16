@@ -6,7 +6,7 @@
 
 ResilienceOps is an independently developed, browser-based Python application for analyzing **potential workforce exposure** during fictional disruption scenarios. It standardizes workforce data, provides interactive geographic and departmental analysis, and generates professionally formatted Excel assessments and communication drafts for human review.
 
-**[Launch the live application](YOUR_STREAMLIT_APP_URL)** · **[View the source code](YOUR_GITHUB_REPOSITORY_URL)**
+**[Launch the live application](https://resilienceops-workforce-automation-ync4nvd9brkymbgogibha7.streamlit.app/)** · **[View the source code](https://github.com/se11ers/resilienceops-workforce-automation)**
 
 > **Portfolio demonstration:** All bundled employee records are synthetic. Geographic matching indicates *potential exposure*, not confirmed employee impact. The application does not send notifications or connect to corporate systems.
 
@@ -20,7 +20,10 @@ The deployed application provides a geographic exposure dashboard and an inciden
 ![Excel executive summary](assets/excel-executive-summary.png)
 -->
 
-**Screenshots:** Add your three verified screenshots to an `assets/` folder, then enable the image links above. Use screenshots containing fictional data only.
+**Screenshots:** 
+<img width="1697" height="781" alt="image" src="https://github.com/user-attachments/assets/173cc4da-9c50-4a32-9970-da5196666b02" />
+<img width="1696" height="831" alt="image" src="https://github.com/user-attachments/assets/8507fb6d-b11e-4915-8352-3facb2ffc5db" />
+<img width="897" height="762" alt="image" src="https://github.com/user-attachments/assets/857421ff-df14-4b20-8990-e3366bc96f5c" />
 
 ## Key features
 
